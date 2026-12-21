@@ -1,9 +1,13 @@
-export default function ItemDetail({ item }) {
+export default function ItemList({ items, onSelect }) {
   return (
-    <section>
-      <h2>{item.name}</h2>
-      <p>ID: {item.id}</p>
-      <p>Price: {item.price ?? 'N/A'}</p>
-    </section>
+    <ul>
+      {items.map((item) => (
+        <li key={item.id}>
+          <button type="button" onClick={() => onSelect(item)}>
+            {item.name}
+          </button>
+        </li>
+      ))}
+    </ul>
   );
 }
